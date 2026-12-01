@@ -29,7 +29,7 @@ editor: "Alan Murphy?"
 
 # Add any number of tags. They're searchable on the blog homepage. See https://genomicsxai.github.io/tags/ for examples.
 tags: ["genomics", "Seq2func", "Context-Seq2func", "Fine-Tuning", "Benchmarking", "Gene-Regulation", "Chromatin-Accessibility", "Alphagenome", "Alphagenome-2", "Cerberus", "Bolero", "ChromBPNet"]
-`.
+
 categories: ["Blog Post"]
 
 # One or more: protocols, tutorials, negative-results, discussions, insights, ideas
@@ -81,7 +81,7 @@ For each variant, we scored models as follows:
  2. Build two sequence windows of the model's standard context length (2,114 bp for ChromBPNet, 524 kb for Bolero, 786 kb for Cerberus, 1 Mb for AlphaGenome and AlphaGenome 2), centred on the variant, one with the variant's reference allele and the other with the alternate allele.
  3. Build sequence windows with each shift applied for each model, and additionally for the reverse complement of each window with each shift.
  4. Run the models on each sequence window, averaging forward and reverse complement predictions for each allele and shift. 
- 5. Score each window using the recommended scorer for each model - for long-context models this is the $\log_2$ fold change in signal in a 512 bp window of the alternate allele sequence relative to the reference allele sequence i.e. $\log_{2}(\frac{\sum{\mathrm{ALT}} + \epsilon}{\sum \mathrm{REF} + \epsilon})$, where $\epsilon$ is a pseudocount to prevent division by zero. For ChromBPNet it is the $\log_2$ fold change in predicted counts for alternate relative to the reference allele.
+ 5. Score each window using the recommended scorer for each model - for long-context models this is the $\log_2$ fold change in signal in a 512 bp window of the alternate allele sequence relative to the reference allele sequence i.e. $\log_{2}(\frac{\sum{\mathrm{ALT}} + \epsilon}{\sum \mathrm{REF} + \epsilon})$, where $\epsilon$ is a pseudocount to prevent division by zero. For ChromBPNet it is the $\log_2$ fold change in predicted counts for the alternate relative to the reference allele.
  6. Average scores across shifts, then average across the model ensemble when this is present.
  
 This protocol essentially follows that used originally in Pampari et al. 2024 (the ChromBPNet paper), testing models on the `var.isused` subset of their released `caqtls.microglia.benchmarking.all.tsv.gz` and aiming to evaluate each model using their recommended inference setups, with the previously explained TTAs applied. To distinguish causal caQTLs from lead caQTLs which are in linkage disequilibrium with a causal caQTL, we used published posterior inclusion probabilities (PIPs) from Kosoy et al. 2022, where PIPs indicate the probability a SNP is causal for the observed change in chromatin accessibility at a given peak. These were calculated by meta-analysis of human microglia with iPSC-derived macrophage data, and contained PIPs for 789 of our 877 benchmark variants.
