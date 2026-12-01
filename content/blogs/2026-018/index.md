@@ -110,8 +110,6 @@ For both heads-only and LoRA fine-tuning, we performed a hyperparameter sweep on
 
 ## Results
 
-AlphaGenome 2 performs the strongest, followed by fine-tuning AlphaGenome. Across all models, it seems like the main failure mode tends to be incorrectly predicting a given variant to have little to no effect, shown by the high density of points around y=0. However,  
-
 ![Figure 1: Predicted vs measured microglial caQTL effect sizes across the models. AlphaGenome 2 achieves the best performance in both Pearson and Spearman correlations, followed by fine-tuned AlphaGenome, then Cerberus, with Bolero performing better than ChromBPNet but worse than the other models. Points are coloured by PIP, with variants with missing PIPs in pink. The grey dashed line is y=x, which would indicate the perfect prediction for each variant.](benchmarking_predicted_vs_experimental_effects.png "width=700")
 
 | Model          | Pearson correlation | Spearman correlation |
@@ -121,6 +119,8 @@ AlphaGenome 2 performs the strongest, followed by fine-tuning AlphaGenome. Acros
 |Cerberus        |0.649        |0.672            |
 |Bolero          |0.619        |0.662            |
 |AlphaGenome 2   |**0.663**    |**0.691**        |
+
+AlphaGenome 2 performs the strongest, followed by fine-tuning AlphaGenome. Across all models, it seems like the main failure mode tends to be incorrectly predicting a given variant to have little to no effect, shown by the high density of points around y=0. However, this could be at least partly due to these SNPs not being causal, as many have low PIPs from fine-mapping. Restricting the benchmark to variants with PIP > 0.5 improves AlphaGenome 2 Pearson $r% from 0.66 to 0.80 (n=329), while using variants with PIP < 0.5 decreases it to 0.56 (n=456). 
 
 ### How does fine-tuning method affect performance?
 
